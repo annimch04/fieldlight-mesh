@@ -1,0 +1,28 @@
+event_type: trusted_bridge_action
+event_id: flevent-trusted-bridge-20260706-001
+created_at: 2026-07-06T00:00:00Z
+status: example
+
+grant_id: flgrant-codex-docs-20260706-001
+bridge_id: bridge://openai/codex
+local_node: mesh://fieldlight.anni.lemur
+human_authority: human://anni-mchenry
+
+action: documentation_update
+result: completed
+
+resources_touched:
+  - 04_infrastructure/mesh/docs/TRUSTED_BRIDGE_PROTOCOL.md
+  - 04_infrastructure/mesh/config/trusted_bridge_grant.schema.yml
+  - 04_infrastructure/mesh/send/examples/trusted_bridge/codex_delegation_grant.yml
+
+network_touched: false
+memory_exposed: none
+publication_state: not_published
+
+returned_trace:
+  summary: Trusted bridge protocol documentation and examples were prepared under local authority.
+  refusal: none
+  required_follow_up:
+    - sign grant shape with real local identity when runtime support exists
+    - route bridge execution through Kestrel Gate preflight

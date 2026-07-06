@@ -22,6 +22,24 @@ Single-page contract for what a node **receives**, **validates**, **dispatches**
 4. **Trust:** `trust_required` from `config/lemur_route_schema.yml` vs `from` and optional `--trusted-peers` file.
 5. **Auth:** per route `auth` field (`gpg_sig` / `optional` / `none`) — see `routing.auth_ok` (GPG is **stub** unless extended).
 
+## Kestrel Gate preflight
+
+Kestrel Gate is the Phase 1 preflight layer for delegated agent/script activity before it touches mesh, files, network, sync, or export surfaces.
+
+Current ingress validation remains the source of truth for received SIL messages. Kestrel Gate sits one step earlier for locally initiated actions: it records the proposed action, classifies visible risk, asks for human consent in `warn + ask` mode, and can export the resulting audit event as a mesh-compatible message.
+
+See `docs/KESTREL_GATE_RUNTIME.md`.
+
+## Trusted bridge delegation
+
+Trusted bridge grants describe locally initiated delegation to external capability providers such as Codex, ChatGPT, OpenAI-hosted models, or safe-hosted collaborator models.
+
+A trusted bridge is not a peer node by default. It is an external execution environment acting under a local signed grant.
+
+If the bridge returns a SIL message, this ingress contract still validates the returned message normally. The grant does not bypass destination, trust, auth, TTL, or logging rules.
+
+See `docs/TRUSTED_BRIDGE_PROTOCOL.md`.
+
 ## Dispatch
 
 - By `message_type`, handler returns a **`message_type: response`** document with `status`, `intent`, `in_reply_to`, etc. (`fieldlight_mesh/handler.py`).

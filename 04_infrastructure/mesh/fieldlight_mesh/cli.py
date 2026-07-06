@@ -13,6 +13,16 @@ import yaml
 from .client import send_sil_message
 from .identity import identity_exists, initialize_identity, load_identity
 from .inbox import list_messages
+from .kestrel_gate import (
+    DEFAULT_NODE_ID as DEFAULT_KESTREL_NODE_ID,
+    DEFAULT_SYNC_TARGET as DEFAULT_KESTREL_SYNC_TARGET,
+    create_preflight_request,
+    default_kestrel_gate_root,
+    kestrel_gate_paths,
+    list_preflight_events,
+    preflight_to_sil_message,
+    record_decision,
+)
 from .mobile_edge import (
     DEFAULT_NODE_ID as DEFAULT_MOBILE_NODE_ID,
     DEFAULT_SYNC_TARGET,
@@ -51,6 +61,11 @@ def _parse_mapping(value: str | None, *, fallback: dict[str, Any]) -> dict[str, 
 def _mobile_paths(args: argparse.Namespace, home: Path):
     root = Path(args.root).expanduser() if args.root else default_mobile_edge_root(home)
     return mobile_edge_paths(root)
+
+
+def _kestrel_paths(args: argparse.Namespace, home: Path):
+    root = Path(args.root).expanduser() if args.root else default_kestrel_gate_root(home)
+    return kestrel_gate_paths(root)
 
 
 def cmd_init(args: argparse.Namespace) -> int:
@@ -410,6 +425,62 @@ def cmd_mobile_edge(args: argparse.Namespace) -> int:
     raise ValueError(f"unknown mobile-edge action: {args.mobile_action}")
 
 
+def cmd_kestrel_gate(args: argparse.Namespace) -> int:
+    home = _home(args)
+    root_paths = _kestrel_paths(args, home)
+    node_id = args.node_id or DEFAULT_KESTREL_NODE_ID
+    if args.kestrel_action == "init":
+        root_paths.root.mkdir(parents=True, exist_ok=True)
+        create_preflight_request(
+            db_path=root_paths.db,
+            node_id=node_id,
+            actor="kestrel",
+            action_type="agent_script",
+            command="kestrel-gate init",
+            note="Initialize local Kestrel Gate audit store.",
+        )
+        print(f"Initialized Kestrel Gate audit store at {root_paths.root}")
+        print(f"SQLite store: {root_paths.db}")
+        return 0
+    if args.kestrel_action == "preflight":
+        event = create_preflight_request(
+            db_path=root_paths.db,
+            node_id=node_id,
+            actor=args.actor,
+            action_type=args.action_type,
+            command=args.command or "",
+            resources=args.resources,
+            note=args.note or "",
+            network=args.network,
+            public_export=args.public_export,
+            package_change=args.package_change,
+        )
+        if args.as_message:
+            print(yaml.safe_dump(preflight_to_sil_message(event, to=args.to), default_flow_style=False, sort_keys=False), end="")
+        else:
+            print(yaml.safe_dump(event, default_flow_style=False, sort_keys=False), end="")
+        return 0
+    if args.kestrel_action == "decision":
+        event = record_decision(
+            db_path=root_paths.db,
+            event_id=args.event_id,
+            decision=args.decision,
+            decided_by=args.decided_by,
+            decision_scope=args.scope,
+            note=args.note,
+        )
+        if args.as_message:
+            print(yaml.safe_dump(preflight_to_sil_message(event, to=args.to), default_flow_style=False, sort_keys=False), end="")
+        else:
+            print(yaml.safe_dump(event, default_flow_style=False, sort_keys=False), end="")
+        return 0
+    if args.kestrel_action == "recent":
+        rows = list_preflight_events(root_paths.db, limit=args.limit)
+        print(yaml.safe_dump(rows, default_flow_style=False, sort_keys=False), end="")
+        return 0
+    raise ValueError(f"unknown kestrel-gate action: {args.kestrel_action}")
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="fieldlight-mesh", description="Fieldlight local-first mesh alpha")
     p.add_argument("--home", default=str(default_home()), help="Node state directory")
@@ -507,6 +578,33 @@ def build_parser() -> argparse.ArgumentParser:
     mv.add_argument("--port", type=int, default=8765)
     mv.add_argument("--quiet", action="store_true")
     mobile.set_defaults(func=cmd_mobile_edge)
+    kestrel = sub.add_parser("kestrel-gate", help="Kestrel Gate preflight and audit tools")
+    kestrel.add_argument("--root", help="Kestrel Gate storage root; defaults to <home>/kestrel_gate")
+    kestrel.add_argument("--node-id", default=DEFAULT_KESTREL_NODE_ID)
+    ks = kestrel.add_subparsers(dest="kestrel_action", required=True)
+    ks.add_parser("init", help="Initialize local Kestrel Gate audit store")
+    kp = ks.add_parser("preflight", help="Create an agent/script preflight request")
+    kp.add_argument("--actor", required=True, help="Actor requesting action, e.g. codex, cursor, terminal")
+    kp.add_argument("--action-type", required=True, help="script, agent_script, file_mutation, repo_mutation, network_access, package_change, public_export, sync")
+    kp.add_argument("--command", default="")
+    kp.add_argument("--resources", action="append", default=[], help="Touched path/resource; may be repeated")
+    kp.add_argument("--note", default="")
+    kp.add_argument("--network", action="store_true", help="Mark request as network-touching")
+    kp.add_argument("--public-export", action="store_true", help="Mark request as publication/export-touching")
+    kp.add_argument("--package-change", action="store_true", help="Mark request as dependency/package-changing")
+    kp.add_argument("--to", default=DEFAULT_KESTREL_SYNC_TARGET)
+    kp.add_argument("--as-message", action="store_true", help="Print mesh-compatible SIL message")
+    kd = ks.add_parser("decision", help="Attach a human decision to a preflight request")
+    kd.add_argument("event_id")
+    kd.add_argument("--decision", required=True, choices=["allow", "deny", "allow_once", "allow_with_scope"])
+    kd.add_argument("--decided-by", default="human")
+    kd.add_argument("--scope")
+    kd.add_argument("--note")
+    kd.add_argument("--to", default=DEFAULT_KESTREL_SYNC_TARGET)
+    kd.add_argument("--as-message", action="store_true", help="Print mesh-compatible SIL message")
+    kr = ks.add_parser("recent", help="List recent Kestrel Gate preflight events")
+    kr.add_argument("--limit", type=int, default=25)
+    kestrel.set_defaults(func=cmd_kestrel_gate)
     return p
 
 

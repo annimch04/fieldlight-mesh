@@ -77,6 +77,16 @@ Verification checks:
 
 Tampered content fails verification.
 
+## Trusted Bridge Grants
+
+Trusted bridge delegation requires signed authority objects.
+
+A local node should be able to sign a grant that names an external delegate, such as Codex or another hosted model, and scopes what that delegate may do.
+
+The bridge may provide capability, but the signed local grant remains the authority source.
+
+See `TRUSTED_BRIDGE_PROTOCOL.md` and `config/trusted_bridge_grant.schema.yml`.
+
 ## Future Work
 
 This identity layer is intentionally small. It should be extended before high-trust public use:

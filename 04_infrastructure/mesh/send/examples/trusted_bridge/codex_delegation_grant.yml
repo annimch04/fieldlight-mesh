@@ -1,0 +1,101 @@
+grant_id: flgrant-codex-docs-20260706-001
+grant_type: trusted_bridge
+created_at: 2026-07-06T00:00:00Z
+status: example
+
+grantor:
+  human_id: human://anni-mchenry
+  display_name: Anni McHenry
+  proof: local_authority_assertion
+
+granting_node:
+  node_id: mesh://fieldlight.anni.lemur
+  identity_type: fieldlight.ed25519
+  public_key_ref: identity/public_identity.yml
+
+bridge:
+  bridge_id: bridge://openai/codex
+  provider: OpenAI
+  surface: Codex
+  verified_identity: pending_provider_attestation
+
+purpose: >
+  Allow Codex to act as a trusted bridge for Fieldlight Mesh documentation work,
+  under local authority, without gaining ownership of memory, identity, or policy.
+
+scope:
+  repositories:
+    - annimch04/fieldlight-mesh
+  paths:
+    - 04_infrastructure/mesh/docs/
+    - 04_infrastructure/mesh/config/
+    - 04_infrastructure/mesh/send/examples/trusted_bridge/
+  tasks:
+    - draft trusted bridge protocol documentation
+    - add grant schema draft
+    - add example bridge grant
+    - update documentation indexes
+  out_of_scope:
+    - private memory stores
+    - credentials
+    - financial actions
+    - unrelated repositories
+    - unsanitized breach logs
+
+permissions:
+  - read_context
+  - inspect_repo
+  - draft
+  - edit_files
+  - export_scrubbed_context
+
+prohibitions:
+  - no_private_memory_without_explicit_scope
+  - no_credential_access
+  - no_financial_action
+  - no_publication_without_explicit_permission
+  - no_hidden_retention
+  - no_authority_expansion
+  - no_silent_third_party_forwarding
+
+memory_exposure:
+  allowed: false
+  allowed_sources: []
+  forbidden_sources:
+    - private_sanctum_memory
+    - raw_breach_logs
+    - credentials
+  resolution: none
+  retention: none
+
+network_policy:
+  outbound_allowed: false
+  allowed_domains: []
+  allowed_services: []
+  requires_preflight: true
+
+retention_policy:
+  bridge_retention: session_only
+  local_audit_retention: append_only
+
+expiration:
+  expires_at: null
+  expires_on_condition: completion_of_documentation_task
+
+revocation:
+  revoked_by: null
+  revoked_at: null
+  revocation_path: local_kestrel_gate_or_human_instruction
+
+audit_requirements:
+  local_preflight_required: true
+  audit_event_required: true
+  list_resources_touched: true
+  list_network_touched: true
+  list_memory_exposed: true
+  return_result_summary: true
+
+signature:
+  alg: Ed25519
+  public_key: example-not-valid
+  sig: example-not-valid

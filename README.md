@@ -13,6 +13,7 @@ This repository includes:
 - Authorship validation logic
 - Decentralized routing infrastructure
 - Consent-based agent scaffolding
+- Trusted bridge delegation for hosted AI/cloud capability
 - Live trace architecture
 
 **Status:** Active — Initial push includes infrastructure and onboarding layer  
@@ -48,6 +49,7 @@ See `04_infrastructure/mesh/docs/PUBLISHING_LAYER.md` for the current publishing
 - `04_infrastructure/mesh/docs/TOWN_SQUARE.md`: signed public wall alpha for append-only mesh posts
 - `04_infrastructure/mesh/docs/DIGITAL_SELF_ARCHITECTURE.md`: Digital self continuity contract across Fieldlight, Sanctum, local governance, and public authorship
 - `04_infrastructure/mesh/docs/CODEX_LOCAL_FIRST_GOVERNANCE.md`: Codex + local-first governance pattern for agent work inside governed project folders
+- `04_infrastructure/mesh/docs/TRUSTED_BRIDGE_PROTOCOL.md`: hosted AI and external capability as scoped delegates under local authority
 - `04_infrastructure/mesh/docs/NET_LAYER.md`: **Runnable** SIL-over-TCP sender/receiver (v1), driven by `config/lemur_route_schema.yml`
 - `04_infrastructure/mesh/docs/NODE_ID.md`: Canonical **mesh URI** vs GPG name (`mesh://fieldlight.anni.lemur`)
 - `04_infrastructure/mesh/docs/INGRESS_CONTRACT.md`: Runtime contract (receive → validate → respond; TCP return path)

@@ -78,6 +78,23 @@ Codex should not:
 - assume public authorship means unrestricted reuse
 - initiate peer exchange without policy scope
 
+## Codex As Trusted Bridge
+
+Codex should be modeled as a trusted bridge when it operates through hosted infrastructure or reaches outside the local node.
+
+That means Codex is not the source of authority. It is a delegated representative acting under a local grant.
+
+A Codex trusted bridge grant should specify:
+
+- which repository or folder is in scope
+- which files may be read or changed
+- whether network access is permitted
+- whether commits or pushes are permitted
+- whether private memory may be exposed
+- what audit summary must return to the local record
+
+See `TRUSTED_BRIDGE_PROTOCOL.md` and `send/examples/trusted_bridge/codex_delegation_grant.yml`.
+
 ## Relationship to Fieldlight Mesh
 
 Fieldlight Mesh can use the governance bundle to inform:

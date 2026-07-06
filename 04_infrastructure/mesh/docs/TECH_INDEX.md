@@ -8,6 +8,8 @@ Use this index for runnable/runtime materials. This is the technical path.
 - `SUPRA_PHASE1_RUNBOOK.md` - Raspberry Pi 5, Samsung T7, GL.iNet, VIOFO, BLE OBD-II, Shure MV7+, and first-drive build runbook
 - `NET_LAYER.md` - runbook for SIL over TCP
 - `INGRESS_CONTRACT.md` - ingress/validation/dispatch contract
+- `KESTREL_GATE_RUNTIME.md` - preflight runtime for agent/script security, local audit, and warn-and-ask decisions
+- `TRUSTED_BRIDGE_PROTOCOL.md` - external AI/cloud capability as scoped delegate under local authority
 - `IDENTITY_AND_SIGNATURES.md` - Ed25519 local identity, signed objects, and verification rules
 - `TOWN_SQUARE.md` - signed public wall alpha and trusted-peer bundle sync
 - `NODE_ID.md` - canonical mesh IDs and naming rules
@@ -22,7 +24,7 @@ Use this index for runnable/runtime materials. This is the technical path.
 
 Code paths:
 
-- `../fieldlight_mesh/` - runtime implementation (`lan_mdns.py`, `peer_registry.py`, `mobile_edge.py`, …)
+- `../fieldlight_mesh/` - runtime implementation (`lan_mdns.py`, `peer_registry.py`, `mobile_edge.py`, `kestrel_gate.py`, …)
 - `../scripts/sil_mesh.py` - CLI `send` / `receive` / `discover`
 - `../config/discovered_peers.example.yml` - registry shape (`discovered_peers.yml` is gitignored)
 - `../scripts/lan_presence_browse.py` - stream LAN mDNS presence

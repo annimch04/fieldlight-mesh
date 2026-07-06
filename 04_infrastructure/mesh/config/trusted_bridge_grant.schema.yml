@@ -1,0 +1,143 @@
+# Fieldlight Mesh trusted bridge grant schema draft.
+# This is documentation-oriented YAML, not a JSON Schema implementation yet.
+
+schema: fieldlight.trusted_bridge_grant
+version: 0.1
+status: draft
+required_fields:
+  - grant_id
+  - grant_type
+  - created_at
+  - grantor
+  - granting_node
+  - bridge
+  - purpose
+  - scope
+  - permissions
+  - prohibitions
+  - memory_exposure
+  - network_policy
+  - retention_policy
+  - expiration
+  - revocation
+  - audit_requirements
+  - signature
+
+field_definitions:
+  grant_id:
+    type: string
+    description: Stable identifier for this delegation grant.
+    example: flgrant-codex-docs-20260706-001
+  grant_type:
+    type: enum
+    allowed:
+      - trusted_bridge
+    description: Declares this as an external delegate capability grant.
+  created_at:
+    type: datetime
+    description: UTC creation timestamp.
+  grantor:
+    type: object
+    description: Human authority issuing the grant.
+    fields:
+      human_id: string
+      display_name: string
+      proof: string
+  granting_node:
+    type: object
+    description: Local Fieldlight node issuing or witnessing the grant.
+    fields:
+      node_id: string
+      identity_type: string
+      public_key_ref: string
+  bridge:
+    type: object
+    description: External capability provider receiving delegated authority.
+    fields:
+      bridge_id: string
+      provider: string
+      surface: string
+      verified_identity: string
+  purpose:
+    type: string
+    description: Human-readable reason for delegation.
+  scope:
+    type: object
+    description: Resources and boundaries covered by the grant.
+    fields:
+      repositories: list
+      paths: list
+      tasks: list
+      out_of_scope: list
+  permissions:
+    type: list
+    allowed_examples:
+      - read_context
+      - summarize
+      - draft
+      - edit_files
+      - run_tests
+      - inspect_repo
+      - commit_changes
+      - push_changes
+      - call_remote_api
+      - publish_public_artifact
+      - access_selected_memory
+      - export_scrubbed_context
+  prohibitions:
+    type: list
+    default_examples:
+      - no_private_memory_without_explicit_scope
+      - no_credential_access
+      - no_financial_action
+      - no_publication_without_explicit_permission
+      - no_hidden_retention
+      - no_authority_expansion
+      - no_silent_third_party_forwarding
+  memory_exposure:
+    type: object
+    fields:
+      allowed: boolean
+      allowed_sources: list
+      forbidden_sources: list
+      resolution: none | summary | excerpt | full
+      retention: none | session_only | grant_duration | explicit_archive
+  network_policy:
+    type: object
+    fields:
+      outbound_allowed: boolean
+      allowed_domains: list
+      allowed_services: list
+      requires_preflight: boolean
+  retention_policy:
+    type: object
+    fields:
+      bridge_retention: none | session_only | provider_default | explicit_duration
+      local_audit_retention: append_only | time_bounded | manual_review
+  expiration:
+    type: object
+    fields:
+      expires_at: datetime_or_null
+      expires_on_condition: string_or_null
+  revocation:
+    type: object
+    fields:
+      revoked_by: string_or_null
+      revoked_at: datetime_or_null
+      revocation_path: string
+  audit_requirements:
+    type: object
+    fields:
+      local_preflight_required: boolean
+      audit_event_required: boolean
+      list_resources_touched: boolean
+      list_network_touched: boolean
+      list_memory_exposed: boolean
+      return_result_summary: boolean
+  signature:
+    type: object
+    description: Signature block for the canonical grant payload.
+    fields:
+      alg: string
+      public_key: string
+      sig: string
