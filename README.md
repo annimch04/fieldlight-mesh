@@ -9,16 +9,20 @@
 
 This repository includes:
 
-- Encrypted mesh communication protocols
+- Local-first mesh communication protocols with encrypted transport planned
 - Authorship validation logic
 - Decentralized routing infrastructure
 - Consent-based agent scaffolding
 - Trusted bridge delegation for hosted AI/cloud capability
 - Live trace architecture
 
-**Status:** Active — Initial push includes infrastructure and onboarding layer  
+**Status:** Active implementation — working local components; cross-machine acceptance and transport encryption remain open
 **Lead Author:** Anni McHenry (`@fieldlight.root`)  
 **Nodes:** Lemur (System76, canonical source) and Astra (Mac mesh runtime)
+
+### Implementation Review
+
+Read **[Fieldlight Mesh: What Works, What Doesn't Yet, and What Comes Next](https://fieldlight.com/writing/fieldlight-mesh-what-works-what-doesnt-yet-and-what-comes-next/)** for the current public line between implemented behavior, open constraints, and the ordered next phase.
 
 ---
 

@@ -2,6 +2,7 @@
 
 Fieldlight Mesh includes a peer-facing macOS application and an operator CLI over the same local-first SIL runtime.
 
+- Public implementation review: [Fieldlight Mesh: What Works, What Doesn't Yet, and What Comes Next](https://fieldlight.com/writing/fieldlight-mesh-what-works-what-doesnt-yet-and-what-comes-next/)
 - Peer install: `docs/PEER_INSTALL_MACOS.md`
 - Astra and peer acceptance test: `docs/MAC_ALPHA_RUNBOOK.md`
 - Identity and signatures: `docs/IDENTITY_AND_SIGNATURES.md`
