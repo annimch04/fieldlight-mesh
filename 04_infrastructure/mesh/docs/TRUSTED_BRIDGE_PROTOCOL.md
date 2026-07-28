@@ -25,6 +25,8 @@ The cloud model is not the brain.
 
 The cloud model is the ambassador.
 
+The public constitutional argument for this relationship is Fieldlight Institute Publication No. 02, [Local Authority, External Capability: Why Local AI Doesn't Mean Anti-Cloud](https://fieldlight.com/writing/local-authority-external-capability-why-local-ai-doesnt-mean-anti-cloud/).
+
 ## Definition
 
 A trusted bridge is a remote or hosted execution environment that receives a scoped delegation grant from a local Fieldlight authority and performs work on behalf of that authority.
