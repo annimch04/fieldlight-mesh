@@ -1,6 +1,6 @@
 # Secure SIL direct profile
 
-Status: development API and local acceptance tests, November 27 2026. Not a deployed service or production network. The v1 CLI and Mac app still use their existing plaintext transport. This module does not automatically upgrade them.
+Status: development API and explicitly configured services deployed on Astra and Lemur, November 27 2026. Native-LAN acceptance is recorded in [the deployment report](SECURE_SIL_DEPLOYMENT.md). This is not a production network. The v1 CLI and Mac app still use their existing plaintext transport. This module does not automatically upgrade them.
 
 ## Wire contract
 
@@ -21,6 +21,10 @@ The server handles at most 16 simultaneous connections by default, with socket t
 Trust maps are snapshots at server construction; restarting with a removed key rejects new messages from it. This is not online revocation propagation. TLS credentials and node signing keys are separate and both require lifecycle/recovery work. The current admission policy binds the exact TLS certificate fingerprint and signing key to a node URI. It does not yet represent the richer human/intelligence/device delegation relationships. Certificate renewal needs a deliberate enrollment update; never auto-trust a changed certificate.
 
 TLS encrypts this direct link. A relay would terminate that link and could inspect plaintext, so this profile must not be represented as private multi-hop delivery. End-to-end recipient encryption is a required next layer before relay use.
+
+## Installed service entry point
+
+`python -m fieldlight_mesh.secure_node --config /absolute/path/node.json serve` starts only the secure profile. `send /absolute/path/message.json` uses the enrolled peer endpoint and requires a retained stable message ID. The configuration names an existing identity home, explicit listen address/port, TLS certificate/key/CA files, and a `peers` map with each URI's `public_key`, `certificate_sha256`, `host`, `port`, and `server_hostname`. Changing a trust map requires service restart. There is no discovery-driven enrollment or automatic resend. Do not confuse this entry point with the legacy CLI.
 
 ## Reproduce local checks
 

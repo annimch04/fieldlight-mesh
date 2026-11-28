@@ -303,3 +303,33 @@ def test_sender_certificate_bound_to_signed_identity(nodes, certificates):
         with pytest.raises((EOFError, OSError)):
             send(nodes, certificates, server, tls=tls_context(server=False, **certificates["impostor"]))
         assert list_messages(paths(nodes["b"]["home"])["inbox"]) == []
+
+
+def test_operational_configuration_and_sender(nodes, certificates, tmp_path):
+    import json
+    from fieldlight_mesh.secure_node import load_settings, send as send_from_settings
+    with running(nodes, certificates) as server:
+        config = {
+            "node_id": nodes["a"]["uri"], "node_name": "a",
+            "identity_home": str(nodes["a"]["home"]),
+            "listen_host": "127.0.0.1", "listen_port": 0,
+            "tls": {k: str(v) for k, v in certificates["a"].items()},
+            "peers": {nodes["b"]["uri"]: {
+                "host": "127.0.0.1", "port": server.server_address[1],
+                "server_hostname": "localhost", "public_key": nodes["b"]["key"],
+                "certificate_sha256": certificates["b_fingerprint"],
+            }},
+        }
+        path = tmp_path / "secure.json"
+        path.write_text(json.dumps(config))
+        assert send_from_settings(load_settings(path), message(nodes))["storage"] == "stored"
+        assert send_from_settings(load_settings(path), message(nodes))["storage"] == "duplicate"
+        config["node_id"] = nodes["b"]["uri"]
+        path.write_text(json.dumps(config))
+        with pytest.raises(ValueError, match="signing identity"):
+            load_settings(path)
+        config["node_id"] = nodes["a"]["uri"]
+        config["peers"][nodes["b"]["uri"]]["certificate_sha256"] = ""
+        path.write_text(json.dumps(config))
+        with pytest.raises(ValueError, match="fingerprint"):
+            load_settings(path)
