@@ -1,6 +1,7 @@
 logs/
 config/discovered_peers.yml
 .venv/
+.venv-secure/
 __pycache__/
 *.py[cod]
 build/

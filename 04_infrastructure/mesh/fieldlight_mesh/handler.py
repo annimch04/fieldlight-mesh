@@ -48,6 +48,7 @@ def handle_inbound_sil(
     log_writes: bool,
     inbox_path: Any | None = None,
     town_square_path: Any | None = None,
+    authentication_evidence: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     sil.validate_inbound_sil(msg)
     mt = str(msg["message_type"])
@@ -148,7 +149,7 @@ def handle_inbound_sil(
                 status=503, intent="inbox_unavailable",
             )
         try:
-            stored = record_message(inbox_path, msg)
+            stored = record_message(inbox_path, msg, evidence=authentication_evidence)
         except ValueError as exc:
             return _response(
                 node_id=node_id, to_peer=sender, in_reply_to=mid,

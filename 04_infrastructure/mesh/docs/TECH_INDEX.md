@@ -2,6 +2,9 @@
 
 Use this index for runnable/runtime materials. This is the technical path.
 
+- `PRODUCTION_NETWORK.md` - production objective, source-plan lineage, explicit implementation choices and release acceptance gates
+- `SECURE_SIL_PROFILE.md` - development TLS 1.3 and signed-message profile; existing v1 app/CLI are not automatically upgraded
+
 - **CI** — repo root [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml) (Python mesh + Go probe). Local parity: `make -C 04_infrastructure/mesh ci-local` after `make install`.
 
 - `MOBILE_EDGE_NODE.md` - Supra / vehicle-based Mobile Edge Node technical profile, event schema, sync policy, and Phase 1 build contract
